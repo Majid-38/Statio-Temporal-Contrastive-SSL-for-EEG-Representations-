@@ -10,4 +10,8 @@ This repository reproduces the code used in our paper on **CAST-CSSL**, a condit
 - Encoder: **Spatial 1×1 Conv** → **Residual temporal Conv** → **BiGRU** → **Self-attention** → **Pooling** → **MLP embedding head**.
 - Projection head: 2-layer MLP (SimCLR-style), used only during SSL pretraining.
 - Downstream: freeze encoder, average multiple crops per recording and per subject, train a **Logistic Regression probe**.
+## Dataset
 
+The dataset used in this study is publicly available on Google Drive:
+
+[Download Dataset](https://drive.google.com/drive/folders/1HfWgFXnQ-YYrzqhobZfkPKOUEzcfmQp1?usp=drive_link)
