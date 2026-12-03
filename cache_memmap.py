@@ -41,15 +41,15 @@ def main(cfg: dict) -> None:
         eeg_cols = json.load(f)
 
     all_paths = pd.concat([train_tbl["eeg_path"], test_tbl["eeg_path"]], axis=0).tolist()
-    print("➡️ Total files to cache:", len(all_paths))
+    print(" Total files to cache:", len(all_paths))
 
     for i, p in enumerate(all_paths, 1):
         convert_csv_to_f32(p, eeg_cols, chunksize=12000)
         if i % 5 == 0 or i == len(all_paths):
-            print(f"✅ cached {i}/{len(all_paths)}", flush=True)
+            print(f" cached {i}/{len(all_paths)}", flush=True)
             gc.collect()
 
-    print("✅ memmaps created beside each eeg_clean.csv")
+    print(" memmaps created beside each eeg_clean.csv")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
