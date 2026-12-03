@@ -24,7 +24,7 @@ def main(cfg: dict) -> None:
 
     fig_path = os.path.join(out_dir, f"{run_name}_cm_subject_probe.png")
     save_confusion(res["cm"], labels=["Low", "High"], out_path=fig_path, title="Subject-level resilience (LogReg)")
-    print("✅ saved:", fig_path)
+    print(" saved:", fig_path)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
