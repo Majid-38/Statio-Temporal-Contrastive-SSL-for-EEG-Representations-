@@ -61,9 +61,9 @@ def main(cfg):
     n_wins = int(cfg["features"].get("n_windows_per_recording", 6))
     np.random.seed(cfg["train"]["seed"])
 
-    print("➡️ Extracting handcrafted features (train subjects)...")
+    print(" Extracting handcrafted features (train subjects)...")
     tr = subject_feature_table(train_tbl, eeg_cols, fs, win_seconds, bands, n_wins_per_record=n_wins)
-    print("➡️ Extracting handcrafted features (test subjects)...")
+    print(" Extracting handcrafted features (test subjects)...")
     te = subject_feature_table(test_tbl, eeg_cols, fs, win_seconds, bands, n_wins_per_record=n_wins)
 
     feat_cols = [c for c in tr.columns if c.startswith("f")]
@@ -100,7 +100,7 @@ def main(cfg):
     df = pd.DataFrame(results)
     out_path = os.path.join(out_dir, f"{run_name}_supervised_handcrafted_baselines.csv")
     df.to_csv(out_path, index=False)
-    print("✅ Saved:", out_path)
+    print(" Saved:", out_path)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
