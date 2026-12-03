@@ -23,7 +23,7 @@ def main(cfg: dict) -> None:
         raise FileNotFoundError(f"Checkpoint not found: {ckpt_path}")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print("✅ device:", device)
+    print(" device:", device)
 
     mcfg = cfg["model"]
     enc = Encoder(
