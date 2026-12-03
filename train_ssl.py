@@ -51,6 +51,7 @@ def main(cfg: dict) -> None:
         "p_stage_positive": cfg["pair_sampling"]["p_stage_positive"],
         "lr": tcfg["lr"],
         "weight_decay": tcfg["weight_decay"],
+        "grad_clip": tcfg.get("grad_clip", 1.0),
         "aug": cfg["augment"],
     }
 

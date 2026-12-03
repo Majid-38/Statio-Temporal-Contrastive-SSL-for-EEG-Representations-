@@ -106,16 +106,22 @@ def sample_pair(
     if temp_on:
         i = random.randint(0, len(train_tbl) - 1)
         mm = cache.get(i)
-        w1, s1 = sample_random_window_mm(mm, win_len)
+        # start early enough that the adjacent window fits (s ~ U(0, T - N - stride))
+        last = mm.shape[0] - win_len - step
+        if last >= 0:
+            s1 = np.random.randint(0, last + 1)
+            w1 = np.asarray(mm[s1:s1 + win_len], dtype=np.float32)
+        else:
+            w1, s1 = sample_random_window_mm(mm, win_len)
         w2 = sample_adjacent_window_mm(mm, s1, win_len, step)
         return w1, w2
 
-    # fallback: random crops (SimCLR-like without the extra structure)
+    # fallback (ablations / SimCLR baseline): two views of the same window,
+    # both views are augmented independently in train_castcssl
     i = random.randint(0, len(train_tbl) - 1)
     mm = cache.get(i)
     w1, _ = sample_random_window_mm(mm, win_len)
-    w2, _ = sample_random_window_mm(mm, win_len)
-    return w1, w2
+    return w1, w1.copy()
 
 def train_castcssl(enc, proj, train_tbl, stage_order, cfg: Dict, out_dir: str, run_name: str):
     device = next(enc.parameters()).device
@@ -169,6 +175,9 @@ def train_castcssl(enc, proj, train_tbl, stage_order, cfg: Dict, out_dir: str, r
                 loss = ls + cfg["lambda_temporal"] * lt
 
             scaler.scale(loss).backward()
+            scaler.unscale_(opt)
+            torch.nn.utils.clip_grad_norm_(list(enc.parameters()) + list(proj.parameters()),
+                                           max_norm=cfg.get("grad_clip", 1.0))
             scaler.step(opt)
             scaler.update()
 
