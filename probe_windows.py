@@ -83,9 +83,9 @@ def main(cfg):
     n_wins = 6  # can set 4, 6, 10 depending on figure quality
     np.random.seed(cfg["train"]["seed"])
 
-    print("➡️ Embedding windows (train)...")
+    print(" Embedding windows (train)...")
     Xtr, ytr = embed_windows(enc, train_tbl, mean, std, fs, win_seconds, n_wins, device)
-    print("➡️ Embedding windows (test)...")
+    print(" Embedding windows (test)...")
     Xte, yte = embed_windows(enc, test_tbl, mean, std, fs, win_seconds, n_wins, device)
 
     # UMAP before probe
@@ -115,7 +115,7 @@ def main(cfg):
     fig.savefig(cm_fig, dpi=300)
     plt.close(fig)
 
-    print("✅ Saved:")
+    print(" Saved:")
     print(" -", cm_fig)
 
 if __name__ == "__main__":
