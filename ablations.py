@@ -64,6 +64,7 @@ def run_one(cfg, ab, train_tbl, test_tbl, eeg_cols, stage_order):
         "p_stage_positive": (cfg["pair_sampling"]["p_stage_positive"] if stage_on else 0.0),
         "lr": tcfg["lr"],
         "weight_decay": tcfg["weight_decay"],
+        "grad_clip": tcfg.get("grad_clip", 1.0),
         "aug": aug_cfg,
         # NOTE: stage_on/temp_on are handled inside train_ssl sampling
         "stage_on": stage_on,
@@ -76,7 +77,9 @@ def run_one(cfg, ab, train_tbl, test_tbl, eeg_cols, stage_order):
     _tssl.GLOBAL_ABLATION_FLAGS = {"stage_on": stage_on, "temp_on": temp_on}
     mean, std = train_castcssl(enc, proj, train_tbl, stage_order, train_cfg, out_dir, run_name)
 
-    # extract embeddings
+    # extract embeddings (eval mode: no dropout; fixed crops)
+    enc.eval()
+    np.random.seed(tcfg["seed"])
     train_subj, train_ss = build_subject_tables(enc, train_tbl, mean, std, wcfg["fs"], wcfg["win_seconds"], n_windows=4, device=str(device))
     test_subj,  test_ss  = build_subject_tables(enc, test_tbl,  mean, std, wcfg["fs"], wcfg["win_seconds"], n_windows=4, device=str(device))
 
@@ -102,8 +105,13 @@ def main(cfg):
         meta = json.load(f)
     stage_order = meta["stage_order"]
 
+    ablations = cfg.get("ablations")
+    if ablations is None:
+        with open(cfg["paths"]["ablations_yaml"], "r") as f:
+            ablations = yaml.safe_load(f)["ablations"]
+
     summary = []
-    for ab in cfg["ablations"]:
+    for ab in ablations:
         print("\n===============================")
         print("Running:", ab["id"])
         print("===============================")

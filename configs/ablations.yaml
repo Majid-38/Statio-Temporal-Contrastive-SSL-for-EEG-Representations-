@@ -1,16 +1,17 @@
 # each run toggles: augmentation, stage-aware pairs, temporal continuity term
+# (IDs as in Table VI of the paper)
 ablations:
-  - id: ABL01_augOFF_stageON_tempON
+  - id: ABL01_augOFF_stageON_tempON      # w/o augmentation
     aug_on: false
     stage_on: true
     temp_on: true
 
-  - id: ABL02_augON_stageOFF_tempOFF
-    aug_on: true
-    stage_on: false
-    temp_on: false
-
-  - id: ABL04_augON_stageON_tempOFF
+  - id: ABL02_augON_stageON_tempOFF      # w/o temporal continuity
     aug_on: true
     stage_on: true
+    temp_on: false
+
+  - id: ABL03_augON_stageOFF_tempOFF     # SimCLR baseline
+    aug_on: true
+    stage_on: false
     temp_on: false
