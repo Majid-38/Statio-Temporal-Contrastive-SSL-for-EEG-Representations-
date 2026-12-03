@@ -21,7 +21,7 @@ def main(cfg: dict) -> None:
 
     stage_order = meta["stage_order"]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print("✅ device:", device)
+    print(" device:", device)
 
     mcfg = cfg["model"]
     enc = Encoder(
@@ -56,7 +56,7 @@ def main(cfg: dict) -> None:
     }
 
     train_castcssl(enc, proj, train_tbl, stage_order, train_cfg, out_dir, run_name)
-    print("✅ SSL training complete.")
+    print(" SSL training complete.")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
