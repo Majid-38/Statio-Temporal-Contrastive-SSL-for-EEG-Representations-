@@ -59,6 +59,7 @@ def main(cfg):
     win_seconds = cfg["features"]["win_seconds"]
     bands = cfg["features"]["bands"]
     n_wins = int(cfg["features"].get("n_windows_per_recording", 6))
+    np.random.seed(cfg["train"]["seed"])
 
     print("➡️ Extracting handcrafted features (train subjects)...")
     tr = subject_feature_table(train_tbl, eeg_cols, fs, win_seconds, bands, n_wins_per_record=n_wins)

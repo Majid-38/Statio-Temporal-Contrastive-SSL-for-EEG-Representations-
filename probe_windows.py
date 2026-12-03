@@ -81,6 +81,7 @@ def main(cfg):
     fs = cfg["windowing"]["fs"]
     win_seconds = cfg["windowing"]["win_seconds"]
     n_wins = 6  # can set 4, 6, 10 depending on figure quality
+    np.random.seed(cfg["train"]["seed"])
 
     print("➡️ Embedding windows (train)...")
     Xtr, ytr = embed_windows(enc, train_tbl, mean, std, fs, win_seconds, n_wins, device)

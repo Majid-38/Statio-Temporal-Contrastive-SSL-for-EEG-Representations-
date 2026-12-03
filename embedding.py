@@ -1,6 +1,8 @@
 import os
+import json
 import argparse
 import yaml
+import numpy as np
 import pandas as pd
 import torch
 
@@ -13,6 +15,8 @@ def main(cfg: dict) -> None:
 
     train_tbl = pd.read_csv(os.path.join(out_dir, f"{run_name}_train_tbl.csv"))
     test_tbl  = pd.read_csv(os.path.join(out_dir, f"{run_name}_test_tbl.csv"))
+    with open(os.path.join(out_dir, f"{run_name}_eeg_cols.json"), "r") as f:
+        eeg_cols = json.load(f)
 
     ckpt_path = os.path.join(out_dir, f"{run_name}_ssl_epoch{cfg['train']['epochs']}.pt")
     if not os.path.exists(ckpt_path):
@@ -23,7 +27,7 @@ def main(cfg: dict) -> None:
 
     mcfg = cfg["model"]
     enc = Encoder(
-        in_ch=len(cfg.get("eeg_cols_override", [])) or 9,  # overwritten below if ckpt has channels
+        in_ch=len(eeg_cols),
         d_model=mcfg["d_model"],
         gru_hidden=mcfg["gru_hidden"],
         attn_heads=mcfg["attn_heads"],
@@ -41,6 +45,7 @@ def main(cfg: dict) -> None:
     fs = cfg["windowing"]["fs"]
     win_seconds = cfg["windowing"]["win_seconds"]
 
+    np.random.seed(cfg["train"]["seed"])  # same random crops on every run
     train_subj, train_ss = build_subject_tables(enc, train_tbl, mean, std, fs, win_seconds, n_windows=4, device=str(device))
     test_subj,  test_ss  = build_subject_tables(enc, test_tbl,  mean, std, fs, win_seconds, n_windows=4, device=str(device))
 
