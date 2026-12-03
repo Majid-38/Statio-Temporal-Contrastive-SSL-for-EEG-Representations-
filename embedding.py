@@ -54,7 +54,7 @@ def main(cfg: dict) -> None:
     train_ss.to_csv(os.path.join(out_dir, f"{run_name}_train_subject_stage_mean.csv"), index=False)
     test_ss.to_csv(os.path.join(out_dir, f"{run_name}_test_subject_stage_mean.csv"), index=False)
 
-    print("✅ Saved embeddings to:", out_dir)
+    print(" Saved embeddings to:", out_dir)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
