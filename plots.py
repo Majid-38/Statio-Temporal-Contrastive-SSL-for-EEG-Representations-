@@ -23,7 +23,7 @@ def main(cfg):
         outp = os.path.join(out_dir, f"{run_name}_handcrafted_baselines_acc.png")
         plt.savefig(outp, dpi=300)
         plt.close()
-        print("✅ saved:", outp)
+        print(" saved:", outp)
 
     # Ablations plot if present
     ab_csv = os.path.join(out_dir, f"{run_name}_ablations_summary.csv")
@@ -39,7 +39,7 @@ def main(cfg):
         outp = os.path.join(out_dir, f"{run_name}_ablations_acc.png")
         plt.savefig(outp, dpi=300)
         plt.close()
-        print("✅ saved:", outp)
+        print(" saved:", outp)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
