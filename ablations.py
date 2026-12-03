@@ -122,7 +122,7 @@ def main(cfg):
     df = pd.DataFrame(summary)
     out_path = os.path.join(out_dir, f"{base_run}_ablations_summary.csv")
     df.to_csv(out_path, index=False)
-    print("✅ Saved ablation summary:", out_path)
+    print(" Saved ablation summary:", out_path)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
