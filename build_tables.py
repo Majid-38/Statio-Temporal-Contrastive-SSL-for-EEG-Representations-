@@ -40,7 +40,7 @@ def main(cfg: dict) -> None:
     save_json(os.path.join(out_dir, f"{run_name}_eeg_cols.json"), eeg_cols)
     save_json(os.path.join(out_dir, f"{run_name}_meta.json"), {"stage_order": cfg["data"]["stage_order"]})
 
-    print("✅ Saved train/test tables + channel list to:", out_dir)
+    print(" Saved train/test tables + channel list to:", out_dir)
     print("  train records:", len(train_tbl), "| test records:", len(test_tbl))
     print("  channels:", len(eeg_cols), eeg_cols[:12])
 
