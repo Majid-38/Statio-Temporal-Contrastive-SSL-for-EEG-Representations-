@@ -136,10 +136,10 @@ def main(cfg: dict) -> None:
         convert_csv_to_f32(p, eeg_cols)
 
     n_subj = tbl["sid"].nunique()
-    print(f"➡️ {len(tbl)} recordings, {n_subj} participants, {len(eeg_cols)} channels")
+    print(f" {len(tbl)} recordings, {n_subj} participants, {len(eeg_cols)} channels")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print("✅ device:", device)
+    print(" device:", device)
 
     mcfg = cfg["model"]
     wcfg = cfg["windowing"]
@@ -205,10 +205,10 @@ def main(cfg: dict) -> None:
                    title="Resilience probe, pooled out-of-fold")
 
     rng = np.random.default_rng(ecfg["seed"])
-    print(f"\n➡️ Bootstrap ({ecfg['n_bootstrap']} subject-level resamples)...")
+    print(f"\n Bootstrap ({ecfg['n_bootstrap']} subject-level resamples)...")
     ci = bootstrap_ci(oof, ecfg["n_bootstrap"], rng)
     observed = float(folds["acc"].mean())
-    print(f"➡️ Label-permutation test ({ecfg['n_permutations']} permutations)...")
+    print(f" Label-permutation test ({ecfg['n_permutations']} permutations)...")
     p_perm, null = permutation_test(fold_data, observed, ecfg["n_permutations"], rng)
     np.save(os.path.join(out_dir, f"{run_name}_cv_permutation_null.npy"), null)
 
@@ -237,7 +237,7 @@ def main(cfg: dict) -> None:
     print(f"Pooled ({len(oof)} subj.)     acc {pct(pooled['acc'])} (95% CI {pct(ci['acc']['pooled'][0])}-{pct(ci['acc']['pooled'][1])})"
           f"   AUC {pooled['auc']:.2f}")
     print(f"Permutation test      p = {p_perm:.3f}")
-    print("✅ Saved:", os.path.join(out_dir, f"{run_name}_cv_summary.json"))
+    print(" Saved:", os.path.join(out_dir, f"{run_name}_cv_summary.json"))
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
