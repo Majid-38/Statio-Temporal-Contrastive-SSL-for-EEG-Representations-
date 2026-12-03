@@ -1,0 +1,71 @@
+# Main settings for CAST-CSSL (values as in Table II of the paper).
+# Run every script from the repository root:
+#   python <script>.py --config configs/cast_cssl.yaml
+
+paths:
+  dataset_root: data/CAST_dataset        # subject_XX/<stage>/preprocessed/eeg_clean.csv
+  labels_csv: data/resilience_labels.csv # one row per participant: sid, label (1 = high, 0 = low)
+  out_dir: results
+  run_name: castcssl
+  # written by build_tables.py (single 23/8 split, used by the handcrafted baselines)
+  train_tbl_csv: results/castcssl_train_tbl.csv
+  test_tbl_csv: results/castcssl_test_tbl.csv
+  ablations_yaml: configs/ablations.yaml
+
+data:
+  eeg_filename: eeg_clean.csv
+  # stage folder names inside each subject_XX folder
+  stage_order: [baseline, math, office, physical, recovery]
+
+windowing:
+  fs: 250                # Hz, so a 6-s window has N = 1500 samples
+  win_seconds: 6
+  stride_seconds: 6      # adjacent, non-overlapping windows for temporal pairs
+
+model:
+  d_model: 80
+  gru_hidden: 80
+  attn_heads: 4
+  emb_dim: 160
+  proj_dim: 128
+  dropout: 0.10
+
+train:
+  seed: 42
+  epochs: 5
+  steps_per_epoch: 120
+  batch_size: 16         # positive pairs per step
+  temperature: 0.2
+  lambda_temporal: 0.3
+  lr: 0.0002
+  weight_decay: 0.0001
+  grad_clip: 1.0
+
+pair_sampling:
+  p_stage_positive: 0.6  # condition-aware pairs; the rest are temporal-continuity pairs
+
+augment:
+  jitter_sigma: 0.015
+  scale_std: 0.08
+  time_mask_frac: 0.06
+  channel_drop_prob: 0.08
+
+# handcrafted-feature baselines (supervised_baseline.py)
+features:
+  fs: 250
+  win_seconds: 6
+  n_windows_per_recording: 6
+  bands:
+    delta: [1, 4]
+    theta: [4, 8]
+    alpha: [8, 13]
+    beta: [13, 30]
+
+# subject-independent evaluation (cross_validate.py)
+eval:
+  n_splits: 3
+  n_crops: 4             # random 6-s crops averaged per recording
+  knn_k: 5
+  n_bootstrap: 10000
+  n_permutations: 500
+  seed: 42
