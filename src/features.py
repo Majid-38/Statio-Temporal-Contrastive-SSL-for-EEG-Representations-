@@ -1,5 +1,6 @@
 import numpy as np
 from scipy.signal import welch
+from scipy.integrate import trapezoid  # np.trapz was removed in NumPy 2
 
 def hjorth_params(x: np.ndarray):
     dx = np.diff(x)
@@ -14,7 +15,7 @@ def hjorth_params(x: np.ndarray):
 
 def bandpower(freqs, psd, f_lo, f_hi):
     m = (freqs >= f_lo) & (freqs < f_hi)
-    return float(np.trapz(psd[m], freqs[m])) if np.any(m) else 0.0
+    return float(trapezoid(psd[m], freqs[m])) if np.any(m) else 0.0
 
 def extract_window_features(w_NC: np.ndarray, fs: int, bands: dict):
     """
